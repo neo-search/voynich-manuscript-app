@@ -39,7 +39,10 @@ const Stack = createStackNavigator<RootStackParamList>();
 function RootNavigator() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Root" component={StackNavigator} />
+      <Stack.Screen
+        name="Root"
+        component={StackNavigator}
+      />
       <Stack.Screen
         name="NotFound"
         component={NotFoundScreen}

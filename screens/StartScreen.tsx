@@ -35,7 +35,7 @@ export default function StartScreen({ navigation }: any) {
       <StatusBar translucent backgroundColor="transparent" />
       <LinearGradient
         // Background Linear Gradient
-        colors={["#E0DACD", "white"]}
+        colors={["white", "#D3CABD"]}
         // style={styles.background}
       >
         <ScrollView>
@@ -49,23 +49,7 @@ export default function StartScreen({ navigation }: any) {
             >
               {t("read_manuscript")}
             </Text>
-          </ViewWithMargin>
-          <QuireList pages={pages} navigation={navigation}></QuireList>
-          <ViewWithMargin>
-            <View
-              style={styles.separator}
-              lightColor="#eee"
-              darkColor="rgba(255,255,255,0.9)"
-            />
-            <Text style={styles.title}>{t("page_navigation")}</Text>
-          </ViewWithMargin>
-          <ViewWithMargin>
-            <View
-              style={styles.separator}
-              lightColor="#eee"
-              darkColor="rgba(255,255,255,0.1)"
-            />
-            <Text style={styles.title}>{t("show_folding")}</Text>
+            <QuireList pages={pages} navigation={navigation}></QuireList>
           </ViewWithMargin>
         </ScrollView>
       </LinearGradient>

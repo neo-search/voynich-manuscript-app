@@ -67,8 +67,8 @@ function _render(item: ListRenderItemInfo<PageProps>) {
           // padding: 12,
           width: Dimensions.get("window").width,
           borderRadius: 12,
-          borderColor: "white",
-          backgroundColor: "white",
+          borderColor: "#ECE8E2",
+          backgroundColor: "#ECE8E2",
           // bord
           // border
         }}

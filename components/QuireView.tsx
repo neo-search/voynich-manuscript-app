@@ -9,9 +9,19 @@ const renderItem = (
   index: number,
   pagesQuireRow: Array<number>,
   navigation: any
-) => <QuireRow pages={pages} index={index} pagesRow={pagesQuireRow} navigation={navigation} />;
+) => (
+  <QuireRow
+    pages={pages}
+    index={index}
+    pagesRow={pagesQuireRow}
+    navigation={navigation}
+  />
+);
 
-const groupByQuireRow = function (pages: Array<PageProps>, pagesRow: Array<PageProps>) {
+const groupByQuireRow = function (
+  pages: Array<PageProps>,
+  pagesRow: Array<PageProps>
+) {
   return pagesRow.reduce(function (quireRowMap: any, page) {
     const quireRow = page.quirerow;
     quireRowMap[quireRow] = quireRowMap[quireRow] || [];
@@ -31,17 +41,25 @@ export function QuireView({
   navigation: any;
   quire: number;
 }) {
-  const quireRowMap = groupByQuireRow(pages, 
+  const quireRowMap = groupByQuireRow(
+    pages,
     pagesQuire.map((p) => pages[p.valueOf()])
   );
   return (
     <View>
-      <Text>Quire: {Number(quire)}</Text>
+      <Text style={{ fontSize: 48 }}>Quire {Number(quire)}</Text>
       <FlatList<string>
         style={{ margin: 0, padding: 0 }}
         pagingEnabled={false}
         data={Object.keys(quireRowMap).sort()}
-        renderItem={(quireRow) => renderItem(pages, Number(quireRow.item), quireRowMap[quireRow.item], navigation)}
+        renderItem={(quireRow) =>
+          renderItem(
+            pages,
+            Number(quireRow.item),
+            quireRowMap[quireRow.item],
+            navigation
+          )
+        }
         keyExtractor={(item) => item}
         horizontal={false}
         decelerationRate={"normal"}

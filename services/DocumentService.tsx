@@ -16,48 +16,6 @@ export class DocumentService {
     return manuscript;
   }
 
-  document() {
-    const pages = [];
-    for (let i = 0; i < 100; i++) {
-      pages[i] = this.page(i);
-    }
-
-    pages[0].quire = 1;
-    pages[0].quirecolumn = 0;
-    pages[0].quirerow = 0;
-
-    pages[1].quire = 1;
-    pages[1].quirecolumn = 0;
-    pages[1].quirerow = 1;
-
-    pages[2].quire = 1;
-    pages[2].quirecolumn = 1;
-    pages[2].quirerow = 1;
-
-    pages[3].quire = 2;
-    pages[3].quirecolumn = 0;
-    pages[3].quirerow = 0;
-
-    pages[4].quire = 2;
-    pages[4].quirecolumn = 1;
-    pages[4].quirerow = 0;
-
-    pages[5].quire = 2;
-    pages[5].quirecolumn = 2;
-    pages[5].quirerow = 0;
-
-    return {
-      title: "Voynich manuscript",
-      amountOfPages: 122,
-      pages,
-      stats: {
-        amountOfChars: 22120,
-        amountOfWords: 2212,
-        charDistribution: { a: 512, b: 330, c: 11, d: 843 },
-      },
-    };
-  }
-
   // page(index: number): PageProps {
   //   const num = this.zeroPad(index);
   //   return {
